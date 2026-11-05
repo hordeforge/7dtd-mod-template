@@ -21,6 +21,8 @@ shape above, so the search cannot quietly stop matching.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-05
+
 ### Changed
 
 - The vendored `docs/best-practices.md` moves to the V3.4.0 (b10) guide, and
