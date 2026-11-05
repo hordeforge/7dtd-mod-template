@@ -21,6 +21,12 @@ shape above, so the search cannot quietly stop matching.
 
 ## [Unreleased]
 
+### Changed
+
+- The vendored `docs/best-practices.md` moves to the V3.4.0 (b10) guide, and
+  `template/README.txt` names V3.4, so a scaffolded mod starts with the
+  current game pin.
+
 ## [0.3.0] - 2026-10-25
 
 ### Changed
