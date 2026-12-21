@@ -60,12 +60,12 @@ if [[ -d "$SRC" ]]; then
 	# `dotnet` on PATH is not a build: a runtime-only or SDK-less install
 	# resolves the command and then fails deep inside dotnet's own output.
 	# Probe for a usable SDK here and name the fix.
-	dotnet --list-sdks 2>/dev/null | grep -q . || {
+	if [[ -z "$(dotnet --list-sdks 2>/dev/null)" ]]; then
 		echo "ERROR: dotnet is on PATH but no .NET SDK is installed ('dotnet --list-sdks' is empty), so the mod DLL cannot be built." >&2
 		echo "       Install an SDK, or point DOTNET_ROOT in .local.env at one (an SDK-less" >&2
 		echo "       install, including a dotnet under ~/.dotnet, shows up here)." >&2
 		exit 1
-	}
+	fi
 	# The pin has to be a pin. global.json's rollForward is what decides how
 	# far the host may drift from it, so the pin is resolved here, from the
 	# mod root, and the answer is checked: a host carrying only a newer

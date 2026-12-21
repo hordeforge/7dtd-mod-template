@@ -15,7 +15,7 @@ to fix, 1 on a file it cannot read.
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import html
 import os
 import re
@@ -252,7 +252,7 @@ tokens = {
     # with no date is a version a reader cannot place in time, and the one
     # every mod starts with is the one a mod author copies when they cut
     # their next release.
-    "__MOD_RELEASE_DATE__": datetime.date.today().isoformat(),  # noqa: DTZ011 the author's local calendar date
+    "__MOD_RELEASE_DATE__": dt.date.today().isoformat(),  # noqa: DTZ011 the author's local calendar date
     "__SKIP_WITH_ANTI_CHEAT__": one_line(from_shell("ANVIL_SKIP_EAC")),
 }
 xml_tokens = {token: html.escape(value, quote=True)

@@ -141,7 +141,7 @@ cp "$ARCHIVE" "$KEPT"
 # which one ran. The subshell keeps both off the later steps.
 FOREIGN_LOCALE=''
 for candidate in tr_TR.UTF-8 tr_TR.utf8 de_DE.UTF-8 de_DE.utf8 C.UTF-8 C.utf8; do
-	if locale -a 2>/dev/null | grep -qixF "$candidate"; then
+	if grep -qixF "$candidate" <<<"$(locale -a 2>/dev/null)"; then
 		FOREIGN_LOCALE="$candidate"
 		break
 	fi
