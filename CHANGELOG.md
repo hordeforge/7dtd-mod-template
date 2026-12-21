@@ -21,11 +21,14 @@ shape above, so the search cannot quietly stop matching.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-21
+
 ### Changed
 
 - The vendored `docs/best-practices.md` moves to the V3.5.0 (b16) guide, and
   `template/README.txt` names V3.5, so a scaffolded mod starts with the
-  current game pin.
+  current game pin. The Steam client stays on V3.4.0 (b10) and was not
+  re-extracted, so the guide's client pins still name V3.4.0.
 
 ## [0.4.0] - 2026-11-05
 
