@@ -26,7 +26,7 @@ Host tools: `bash` 4.4+ (checked by `scripts/lib/require-bash.sh`; macOS ships
 3.2 as its system bash, so install a current one with `brew install bash`),
 `python3` 3.9+ (the floor `ruff.toml` pins), `git`, `make`, `shellcheck`
 (0.9.0+, the floor the template repo's CI declares),
-`ruff` (0.16.4, the version CI pins), `zip`; a .NET SDK (`dotnet`
+`ruff` (0.17.8, the version CI pins), `zip`; a .NET SDK (`dotnet`
 on PATH, `dotnet --list-sdks` prints one) in the feature band `global.json`
 pins, for C# mods, `ilspycmd` 11.1.0.9782
 (`dotnet tool install -g ilspycmd --version 11.1.0.9782`) for patch-target

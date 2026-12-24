@@ -38,7 +38,7 @@ jobs:
       # Pinned: ruff resolves the mod's rule set, and a release that changes
       # one of them turns the gate red for every open PR. Bump it here and
       # run `make lint-py` in a scaffolded mod before committing the bump.
-      RUFF_VERSION: "0.16.4"
+      RUFF_VERSION: "0.17.8"
       # The floor for shellcheck, which the runner's image supplies rather
       # than this workflow installing it. An older one reports fewer style
       # findings, so a gate on it is quietly weaker than the one a
@@ -92,10 +92,11 @@ jobs:
                  "shellcheck can add style findings, so read any new one before accepting it"
           fi
           make -C "$RUNNER_TEMP/anvil-smoke/CiSmoke" lint-shell
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install ruff
         # pinned: a floating ruff changes which findings the gate reports, so
         # the gate would start failing on an unchanged tree
-        run: pipx install "ruff==$RUFF_VERSION"
+        run: uv tool install "ruff==$RUFF_VERSION"
       - name: Ruff
         run: make -C "$RUNNER_TEMP/anvil-smoke/CiSmoke" lint-py
       - name: Shellcheck the scaffolder

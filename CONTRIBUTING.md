@@ -21,7 +21,7 @@ make check       # everything CI runs, in CI's order
 declares, failing below it and warning above it. A rule the modlet's
 `ruff.toml` selects can resolve differently between the two, so a green local
 run is not the CI verdict while they are apart. Nothing is installed for you:
-put ruff where your shell already looks for tools rather than globally.
+`uv tool install ruff==<version>` installs the pinned one.
 
 There is no game install, no .NET SDK and no network in the loop.
 [`ci/smoke.conf`](ci/smoke.conf) sets `clone="no"` and the package step proves

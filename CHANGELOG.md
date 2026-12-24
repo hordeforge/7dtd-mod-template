@@ -21,6 +21,11 @@ shape above, so the search cannot quietly stop matching.
 
 ## [Unreleased]
 
+### Changed
+
+- The Python lint gate runs on ruff 0.17.8, which CI installs with `uv` instead
+  of `pipx`. The shipped rule set is unchanged and the scaffolded mod passes it.
+
 ## [0.5.0] - 2026-12-21
 
 ### Changed
