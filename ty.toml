@@ -1,0 +1,10 @@
+# The type checker's configuration, read by `make check` and CI through
+# `uv check`. It covers this repo's own scripts and the modlet's under template/.
+[environment]
+# The floor template/ruff.toml pins.
+python-version = "3.9"
+# The modlet's scripts put these on sys.path themselves.
+extra-paths = ["template/scripts/lib", "template/scripts"]
+
+[terminal]
+error-on-warning = true

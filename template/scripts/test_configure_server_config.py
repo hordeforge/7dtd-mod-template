@@ -47,7 +47,7 @@ def run(*args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-def read(path: Path) -> str:
+def read(path: Path) -> bytes:
     return path.read_bytes()
 
 

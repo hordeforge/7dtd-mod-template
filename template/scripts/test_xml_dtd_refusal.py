@@ -62,8 +62,9 @@ def main() -> int:
           safe_xml.fromstring(COMMENTED).tag == "r")
     check("a DTD named in a processing instruction is not a declaration",
           safe_xml.fromstring(INSTRUCTION).tag == "r")
+    item = safe_xml.fromstring(ORDINARY).find("append/item")
     check("an ordinary patch file still parses",
-          safe_xml.fromstring(ORDINARY).find("append/item").get("name") == "a")
+          item is not None and item.get("name") == "a")
 
     check("a file is refused on the way in, not after it is parsed",
           _rejects_file(BILLION_LAUGHS))

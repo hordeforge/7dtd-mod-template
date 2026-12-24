@@ -244,10 +244,14 @@ def writes_settings_member(body: str) -> str | None:
     return None
 
 
+def runs_on_server(source: str) -> bool:
+    """Whether the command states `IsExecuteOnClient` as false."""
+    declared_side = CLIENT_PROPERTY.search(source)
+    return declared_side is not None and declared_side.group(1) == "false"
+
+
 def settings_is_admin_only(source: str) -> bool:
-    return (resolve_level(source) == ADMIN_LEVEL
-            and CLIENT_PROPERTY.search(source) is not None
-            and CLIENT_PROPERTY.search(source).group(1) == "false")
+    return resolve_level(source) == ADMIN_LEVEL and runs_on_server(source)
 
 
 def main() -> int:
@@ -276,8 +280,7 @@ def main() -> int:
               "it calls ModSettings." + writer + " at level "
               + repr(resolve_level(body)) + ", not " + repr(ADMIN_LEVEL))
         check("a-settings-writing-command-runs-on-the-server:" + name,
-              CLIENT_PROPERTY.search(body) is not None
-              and CLIENT_PROPERTY.search(body).group(1) == "false",
+              runs_on_server(body),
               "IsExecuteOnClient is not false, so the engine forwards the "
               "command to the caller instead of running it on the server")
 

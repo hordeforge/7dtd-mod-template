@@ -11,7 +11,6 @@ a missed one: it verifies a method the mod never patches and passes on it.
 
 from __future__ import annotations
 
-import importlib.util
 import sys
 import tempfile
 from pathlib import Path
@@ -21,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 
 from gate import check
 from gate import main as report
+from script_module import load_script
 
 SCRIPTS = Path(__file__).resolve().parent
 MODULE = SCRIPTS / "verify-patch-targets.py"
@@ -57,11 +57,7 @@ EXPECTED = (
 
 
 def load_collector() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("verify_patch_targets", MODULE)
-    module = importlib.util.module_from_spec(spec)
-    assert spec.loader is not None
-    spec.loader.exec_module(module)
-    return module
+    return load_script(MODULE, "verify_patch_targets")
 
 
 def collected(module: ModuleType, source: Path) -> list[tuple[str, str, str, tuple[str, ...]]]:

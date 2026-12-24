@@ -171,9 +171,9 @@ def check_extends_cycles() -> None:
             # xml-parses already reported this file with the parse error.
             continue
         pool = {
-            node.get("name"): node
+            name: node
             for node in root.iter()
-            if node.get("name") and xml_extends.parent_of(node)[0]
+            if (name := node.get("name")) and xml_extends.parent_of(node)[0]
         }
         closed = xml_extends.closed_chains(pool)
         check("no-extends-cycle:" + rel, not closed, "; ".join(closed))
@@ -220,9 +220,9 @@ def main() -> int:
 
     modinfo = os.path.join(MOD_DIR, "ModInfo.xml")
     check("modinfo-exists", os.path.isfile(modinfo))
-    if os.path.isfile(modinfo) and roots.get("ModInfo.xml"):
-        values = {p.tag: (p.get("value") or "").strip()
-                  for p in parsed_root("ModInfo.xml")[0]}
+    modinfo_root = parsed_root("ModInfo.xml")[0] if os.path.isfile(modinfo) else None
+    if modinfo_root is not None:
+        values = {p.tag: (p.get("value") or "").strip() for p in modinfo_root}
         for field in ("Name", "DisplayName", "Description", "Author", "Version"):
             check("modinfo-field:" + field, bool(values.get(field)), "empty or missing")
         dirname = os.path.basename(MOD_DIR)

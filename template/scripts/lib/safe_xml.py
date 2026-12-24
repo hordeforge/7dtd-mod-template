@@ -75,7 +75,7 @@ def _decoded(data: bytes) -> str:
     return data.decode("latin-1")
 
 
-def parse(source: Path | str) -> ET.ElementTree:
+def parse(source: Path | str) -> ET.ElementTree[ET.Element]:
     """`ET.parse`, refusing a DTD rather than expanding it."""
     with open(source, "rb") as handle:
         _scan(_decoded(handle.read()))

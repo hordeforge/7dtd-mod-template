@@ -19,13 +19,14 @@ byte-identical-two-runs check stays satisfiable.
 from __future__ import annotations
 
 import contextlib
-import importlib.util
 import io
 import os
 import shutil
 import sys
 import tempfile
+from pathlib import Path
 from types import ModuleType
+from typing import Any
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 
@@ -33,22 +34,14 @@ import gate
 import xml_extends
 from gate import check
 from gate import main as report
+from script_module import load_script
 
 SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 
 
 def load_validator() -> ModuleType:
     """The hyphenated script name is not importable; load it by path."""
-    return load_script("validate_xml_targets", "validate-xml-targets.py")
-
-
-def load_script(module_name: str, filename: str) -> ModuleType:
-    spec = importlib.util.spec_from_file_location(
-        module_name, os.path.join(SCRIPTS, filename)
-    )
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    return load_script(Path(SCRIPTS, "validate-xml-targets.py"), "validate_xml_targets")
 
 
 def write(path: str, text: str) -> None:
@@ -78,7 +71,7 @@ def build_fixture(root: str, nested_xpath: str) -> str:
 
 def run_validator(mod_config: str, game_dir: str) -> str:
     """Run the validator's main() over the fixture; return what it printed."""
-    module = load_validator()
+    module: Any = load_validator()
     module.MOD_DIR = os.path.dirname(mod_config)
     module.game_dir = lambda: game_dir
     out = io.StringIO()
@@ -216,7 +209,7 @@ def extends_model() -> None:
 
 def run_extends_gate(mod_dir: str) -> str:
     """Run the shipped static gate's Extends check over `mod_dir`; its stderr."""
-    static = load_script("test_static_checks", "test_static_checks.py")
+    static: Any = load_script(Path(SCRIPTS, "test_static_checks.py"), "test_static_checks")
     static.MOD_DIR = mod_dir
     err = io.StringIO()
     recorded = len(gate.FAILURES)
