@@ -25,6 +25,9 @@ shape above, so the search cannot quietly stop matching.
 
 - The Python lint gate runs on ruff 0.17.8, which CI installs with `uv` instead
   of `pipx`. The shipped rule set is unchanged and the scaffolded mod passes it.
+- `make check` and CI type check this repo's Python and the modlet's scripts
+  with `uv check` (ty 1.5.0), so `make check` now needs `uv`. The modlet's
+  scripts carry corrected annotations; a scaffolded mod needs no new tool.
 
 ## [0.5.0] - 2026-12-21
 

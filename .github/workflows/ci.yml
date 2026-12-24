@@ -39,6 +39,8 @@ jobs:
       # one of them turns the gate red for every open PR. Bump it here and
       # run `make lint-py` in a scaffolded mod before committing the bump.
       RUFF_VERSION: "0.17.8"
+      # Pinned for the same reason; `make check` reads it from here.
+      TY_VERSION: "1.5.0"
       # The floor for shellcheck, which the runner's image supplies rather
       # than this workflow installing it. An older one reports fewer style
       # findings, so a gate on it is quietly weaker than the one a
@@ -109,6 +111,9 @@ jobs:
         # lint-py never sees them; the modlet's rule set is the one this repo
         # writes against.
         run: ruff check --config template/ruff.toml ci/ scripts/
+      - name: Type check
+        # ci/, scripts/ and the modlet's scripts under template/ (ty.toml)
+        run: uv check --no-project --ty-version "$TY_VERSION" --preview-features check-command
       - name: Package layout (no game install -> XML-only package)
         run: |
           cd "$RUNNER_TEMP/anvil-smoke/CiSmoke"

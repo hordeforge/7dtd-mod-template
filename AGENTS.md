@@ -46,7 +46,8 @@ and `make lint-py`, asserts what the scaffold made of that config's text with
 `ci/check-smoke-mod.py`, holds `CHANGELOG.md` to the release contract its own
 header states with `ci/check-changelog.py`, shellchecks `new-mod.sh` and
 `ci/*.sh`, runs the modlet's
-ruff rules over `ci/` and `scripts/`, and proves `make package`
+ruff rules over `ci/` and `scripts/`, type checks those and
+`template/scripts/` with `uv check` (config: `ty.toml`), and proves `make package`
 produces a zip that extracts to `Mods/<Name>/ModInfo.xml`. The last two steps
 scaffold hostile values of their own: `ci/scaffolder-encoding.sh` from a config
 that is not UTF-8, and `ci/scaffolder-hostile-text.sh` from one whose values

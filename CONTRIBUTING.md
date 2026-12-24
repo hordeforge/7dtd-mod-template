@@ -14,7 +14,7 @@ make check       # everything CI runs, in CI's order
 ```
 
 `make preflight` is the setup step. It needs `bash`, `make`, `git`, `python3`,
-`shellcheck`, `ruff`, `zip` and `unzip` on `PATH`, and it compares your local
+`shellcheck`, `ruff`, `uv`, `zip` and `unzip` on `PATH`, and it compares your local
 `ruff --version` against the `RUFF_VERSION` pinned in
 `.github/workflows/ci.yml`, warning when they differ, and your
 `shellcheck --version` against the `SHELLCHECK_VERSION` floor the same file
@@ -61,9 +61,10 @@ carry a fix you made inside `.scratch/` back to `template/` by hand.
 
 ## Bumping a pinned version
 
-`RUFF_VERSION` in `.github/workflows/ci.yml` is the one pin a bump tool will
-not open for you. Raise it, run `make lint-py` inside a scaffolded mod, and
-say in the changelog which findings moved. `SHELLCHECK_VERSION` in the same
+`RUFF_VERSION` and `TY_VERSION` in `.github/workflows/ci.yml` are the pins a
+bump tool will not open for you. Raise one, run `make lint-py` inside a
+scaffolded mod (ruff) or `make check` (ty), and say in the changelog which
+findings moved. `SHELLCHECK_VERSION` in the same
 block is a floor rather than a pin, because CI runs the runner image's
 shellcheck: raise it when a feature the gates rely on needs a newer one, and
 read the style findings a newer image reports before accepting them.

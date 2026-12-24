@@ -36,10 +36,10 @@ def entries(xml_text: str, tag: str) -> dict[str, ET.Element]:
     """Every `<tag name=...>` this mod appends, by name."""
     root = safe_xml.fromstring(xml_text)
     return {
-        node.get("name"): node
+        name: node
         for append in root.iter("append")
         for node in append.iter(tag)
-        if node.get("name")
+        if (name := node.get("name"))
     }
 
 
@@ -52,11 +52,11 @@ def own_scalars(node: ET.Element) -> dict[str, str]:
     is how the engine reads `<property class="Tags" name="tags" value="..."/>`.
     """
     return {
-        child.get("name"): child.get("value", "")
+        name: child.get("value", "")
         for child in node
         if child.tag == "property"
-        and child.get("name")
-        and child.get("name") != "Extends"
+        and (name := child.get("name"))
+        and name != "Extends"
         and (not child.get("class") or child.get("value") is not None)
     }
 
@@ -64,9 +64,9 @@ def own_scalars(node: ET.Element) -> dict[str, str]:
 def own_classes(node: ET.Element) -> dict[str, dict[str, str]]:
     """Top-level `<property class=...>` blocks of this node alone."""
     return {
-        child.get("class"): own_scalars(child)
+        block: own_scalars(child)
         for child in node
-        if child.tag == "property" and child.get("class")
+        if child.tag == "property" and (block := child.get("class"))
     }
 
 

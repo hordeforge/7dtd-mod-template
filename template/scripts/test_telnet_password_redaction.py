@@ -12,12 +12,16 @@ from __future__ import annotations
 
 import os
 import sys
+from typing import TYPE_CHECKING, cast
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 
 import game_telnet
 from gate import check
 from gate import main as report
+
+if TYPE_CHECKING:
+    import socket
 
 PASSWORD = "hunter2-console-password"
 
@@ -56,7 +60,7 @@ def _send_failure(client: game_telnet.GameTelnet, line: str) -> Exception:
         def sendall(self, _data: bytes) -> None:
             raise OSError("broken pipe")
 
-    client._sock = Dead()  # type: ignore[assignment]
+    client._sock = cast("socket.socket", Dead())
     try:
         client.send_raw(line)
     except game_telnet.TelnetError as error:

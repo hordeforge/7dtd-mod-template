@@ -27,7 +27,7 @@ help:
 	@echo "  make scaffold                re-scaffold the smoke mod into .scratch/"
 	@echo "  make clean                   remove the scaffolded smoke mod and its zip"
 	@echo ""
-	@echo "Host tools: bash, make, git, python3, shellcheck, ruff, zip, unzip."
+	@echo "Host tools: bash, make, git, python3, shellcheck, ruff, uv, zip, unzip."
 	@echo "In the scaffolded mod, make help lists that mod's own targets."
 
 # Every host tool the workflow below shells out to. A tool missing here is the
@@ -35,7 +35,7 @@ help:
 # rather than surfacing as a missing-binary error from a script three steps in.
 preflight:
 	@missing=; \
-	for tool in bash make git python3 shellcheck ruff zip unzip; do \
+	for tool in bash make git python3 shellcheck ruff uv zip unzip; do \
 		command -v "$$tool" >/dev/null 2>&1 || missing="$$missing $$tool"; \
 	done; \
 	if [ -n "$$missing" ]; then \
@@ -106,6 +106,11 @@ check: preflight scaffold
 	# not over this repo's. The modlet's rule set is the one this repo writes
 	# against.
 	ruff check --config template/ruff.toml ci/ scripts/
+	# types, over ci/, scripts/ and template/scripts/ alike (config: ty.toml).
+	# uv fetches the ty version CI pins, so there is no local one to differ.
+	ty="$$(sed -n 's/^ *TY_VERSION: *"\([^"]*\)".*/\1/p' .github/workflows/ci.yml)"; \
+	[ -n "$$ty" ] || { echo "ERROR: no TY_VERSION line in .github/workflows/ci.yml" >&2; exit 1; }; \
+	uv check --no-project --ty-version "$$ty" --preview-features check-command
 	# The packaging path without a game install: the DLL build needs one, so
 	# drop src/ and prove dist/<Name>.zip still extracts to Mods/<Name>/.
 	rm -rf "$(SMOKE_MOD)/src"

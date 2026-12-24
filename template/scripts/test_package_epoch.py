@@ -76,7 +76,7 @@ def package(script: str, epoch: str) -> subprocess.CompletedProcess[str]:
     )
 
 
-def entry_stamps(archive: str) -> list[str]:
+def entry_stamps(archive: str) -> list[tuple[int, int, int, int, int, int]]:
     """Every entry's stored date, read back out of the archive itself."""
     with zipfile.ZipFile(archive) as opened:
         return [info.date_time for info in opened.infolist()]

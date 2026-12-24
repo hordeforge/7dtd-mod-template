@@ -24,13 +24,17 @@ import contextlib
 import math
 import os
 import sys
-from collections.abc import Iterator
-from typing import NamedTuple
+from collections.abc import Generator
+from typing import TYPE_CHECKING, NamedTuple, cast
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 import game_telnet
 from gate import check
 from gate import main as report
+
+if TYPE_CHECKING:
+    import socket
 
 
 class VirtualClock:
@@ -120,7 +124,7 @@ class Attempt(NamedTuple):
 
 
 @contextlib.contextmanager
-def refusing(failures: int, then: ScriptedSocket | None) -> Iterator[list[Attempt]]:
+def refusing(failures: int, then: ScriptedSocket | None) -> Generator[list[Attempt], None, None]:
     """A listener that refuses `failures` connections before answering.
 
     Yields the attempt log: the address each attempt named, and the timeout it
@@ -130,7 +134,6 @@ def refusing(failures: int, then: ScriptedSocket | None) -> Iterator[list[Attemp
     """
     attempts: list[Attempt] = []
     sock = then
-    real = game_telnet.socket.create_connection
 
     def create_connection(address: tuple[str, int],
                           timeout: float | None = None) -> ScriptedSocket:
@@ -140,11 +143,8 @@ def refusing(failures: int, then: ScriptedSocket | None) -> Iterator[list[Attemp
         assert sock is not None
         return sock
 
-    game_telnet.socket.create_connection = create_connection
-    try:
+    with mock.patch.object(game_telnet.socket, "create_connection", create_connection):
         yield attempts
-    finally:
-        game_telnet.socket.create_connection = real
 
 
 def client(clock: VirtualClock, sock: ScriptedSocket | None = None,
@@ -152,7 +152,7 @@ def client(clock: VirtualClock, sock: ScriptedSocket | None = None,
     telnet = game_telnet.GameTelnet("127.0.0.1", 8081, timeout=timeout,
                                     now=clock.now, sleep=clock.sleep)
     if sock is not None:
-        telnet._sock = sock
+        telnet._sock = cast("socket.socket", sock)
     return telnet
 
 

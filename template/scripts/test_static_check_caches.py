@@ -16,27 +16,25 @@ built, walked, repointed and walked again in one process.
 
 from __future__ import annotations
 
-import importlib.util
 import os
 import shutil
 import sys
 import tempfile
+from pathlib import Path
 from types import ModuleType
+from typing import Any
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 from gate import check
 from gate import main as report
+from script_module import load_script
 
 SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 
 
 def load_gate() -> ModuleType:
-    """The static gate, loaded by path: its file name is not importable."""
-    spec = importlib.util.spec_from_file_location(
-        "static_checks", os.path.join(SCRIPTS, "test_static_checks.py"))
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    """The static gate, loaded by path, so each case starts with empty caches."""
+    return load_script(Path(SCRIPTS, "test_static_checks.py"), "static_checks")
 
 
 def build(root: str, name: str) -> str:
@@ -62,7 +60,7 @@ def a_second_tree_is_answered_from_itself() -> tuple[bool, str]:
     try:
         first = build(os.path.join(root, "first"), "firstItem")
         second = build(os.path.join(root, "second"), "secondItem")
-        gate = load_gate()
+        gate: Any = load_gate()
         items = os.path.join("Config", "items.xml")
 
         gate.MOD_DIR = first

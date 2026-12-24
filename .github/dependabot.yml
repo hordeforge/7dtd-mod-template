@@ -4,8 +4,8 @@
 #
 # github-actions only: it reads the tag a `uses:` line is pinned to and opens a
 # PR carrying that tag's commit, so the SHA pin survives the update. The
-# RUFF_VERSION in the workflow is not a Dependabot ecosystem; it is bumped by
-# hand, as its comment in ci.yml says.
+# RUFF_VERSION and TY_VERSION in the workflow are not a Dependabot ecosystem;
+# they are bumped by hand, as their comments in ci.yml say.
 version: 2
 updates:
   - package-ecosystem: "github-actions"

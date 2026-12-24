@@ -22,12 +22,16 @@ from __future__ import annotations
 import contextlib
 import os
 import sys
+from typing import TYPE_CHECKING, cast
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 
 import game_telnet
 from gate import check
 from gate import main as report
+
+if TYPE_CHECKING:
+    import socket
 
 
 class StubSocket:
@@ -53,7 +57,8 @@ class StubSocket:
 
 def connected(sock: StubSocket) -> game_telnet.GameTelnet:
     client = game_telnet.GameTelnet()
-    client._sock = sock  # the descriptor connect() would have handed back
+    # the descriptor connect() would have handed back
+    client._sock = cast("socket.socket", sock)
     return client
 
 

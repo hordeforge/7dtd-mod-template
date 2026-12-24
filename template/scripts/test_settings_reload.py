@@ -76,18 +76,14 @@ def float32_would_lose_these_deadlines(source: str) -> bool:
         return False
     for raw in intervals:
         interval = float(raw)
-        if not _float32_loses_interval(interval):
+        horizon = _float32_loss_horizon_days(interval)
+        if horizon is None:
             return False
         # double, at that interval's own horizon: it survives.
-        uptime = _float32_loss_horizon_days(interval) * 24 * 60 * 60.0
+        uptime = horizon * 24 * 60 * 60.0
         if uptime + interval == uptime or (uptime + interval) - uptime <= 0.0:
             return False
     return True
-
-
-def _float32_loses_interval(interval: float) -> bool:
-    """Whether float32 loses `interval` somewhere in a server's plausible life."""
-    return _float32_loss_horizon_days(interval) is not None
 
 
 def _float32_loss_horizon_days(interval: float) -> int | None:

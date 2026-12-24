@@ -48,7 +48,7 @@ def decoding_run(
         def decode(data: bytes) -> str:
             if kwargs.get("text"):
                 return data.decode(locale.getpreferredencoding(False), "replace")
-            return data.decode(kwargs["encoding"], kwargs.get("errors", "strict"))
+            return data.decode(str(kwargs["encoding"]), str(kwargs.get("errors", "strict")))
         return subprocess.CompletedProcess(
             args=["ilspycmd"], returncode=0,
             stdout=decode(stdout), stderr=decode(b""))

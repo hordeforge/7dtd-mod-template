@@ -72,7 +72,7 @@ same: the edit loop against a single gate, what a pull request has to carry,
 and how the pinned versions are bumped.
 
 `make check` needs `bash`, `make`, `git`, `python3`, `shellcheck`, `ruff`,
-`zip` and `unzip` on `PATH`; `make preflight` names whichever is missing before
+`uv`, `zip` and `unzip` on `PATH`; `make preflight` names whichever is missing before
 the first step runs. Nothing is installed for you and no game install or .NET SDK is
 needed, because the smoke config ([`ci/smoke.conf`](ci/smoke.conf)) sets
 `clone="no"` and the package step proves the XML-only path. That config also

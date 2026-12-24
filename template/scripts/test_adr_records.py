@@ -129,11 +129,12 @@ def audit_records(records: dict[str, str], index_text: str) -> list[str]:
                 number = f"{record_number(name):04d}"
                 if not re.search(rf"(?<![0-9]){number}(?![0-9])", records[successor]):
                     problems.append(f"{successor}: does not name the {name} record it replaces")
-        if record_number(name) not in indexed:
+        recorded = record_number(name)
+        if recorded is None or recorded not in indexed:
             problems.append(f"{name}: not in the index in {README}")
-        elif status is not None and indexed[record_number(name)] != normalized_status(status):
+        elif status is not None and indexed[recorded] != normalized_status(status):
             problems.append(
-                f"{name}: index says '{indexed[record_number(name)]}', record says '{status}'")
+                f"{name}: index says '{indexed[recorded]}', record says '{status}'")
     for number in sorted(indexed):
         if number not in numbers:
             problems.append(f"{README}: index lists {number}, no such record")
